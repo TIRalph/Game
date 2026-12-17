@@ -40,6 +40,10 @@ O protagonista do Caminho do Punho Fechado (e do menu) é um modelo próprio con
 
 O jogo também foi portado para Unity 6 em [`unity/`](unity/README.md): mesma lógica, história, árvores de habilidade e protagonista, montado por código (abra a pasta no Unity Hub e aperte Play em qualquer cena). A versão web continua aqui como protótipo.
 
+## Ninja Vila (Unreal Engine 5)
+
+Projeto separado em [`unreal/NinjaVila/`](unreal/NinjaVila/README.md): base de jogo ninja em terceira pessoa em C++, com uma vila ninja original gerada por código (casas, pagode, muralha, campo de treino), escalada de parede, pulo duplo, investida e kunai.
+
 ## Como rodar (versão web)
 
 ```bash
