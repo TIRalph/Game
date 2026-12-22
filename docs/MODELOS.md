@@ -47,6 +47,29 @@ Para outro modelo em T-pose, ajuste `JOINTS` (altura do quadril, ombros, pescoç
 
 Quando houver uma versão com esqueleto e animações (Mixamo, Blender), basta trocar a entrada para o formato normal (sem `rig: 'segmented'`) e mapear os clipes em `anims`.
 
+## Protagonista com esqueleto (`protagonista_rig`)
+
+Personagem completo, com esqueleto, expressões faciais e animações. Ainda **não** está ligado no jogo; para usar, troque a entrada no manifesto:
+
+```js
+aprendiz_punhos: {
+  url: 'assets/models/protagonista_rig.glb', scale: 1, rotY: Math.PI, offsetY: 0, anims: {},
+  sockets: { handR: 'hand_r', handL: 'hand_l', head: 'head', chest: 'spine_03' },
+},
+```
+
+| Arquivo | Uso |
+|---|---|
+| `art/protagonista/protagonista_rig.blend` | fonte para cinemáticas (Blender 4.5+), com IK, luz e câmera |
+| `art/protagonista/protagonista_rig.fbx` | Unity / Unreal (texturas embutidas) |
+| `assets/models/protagonista_rig.glb` | versão web |
+
+- **Clipes** (já com os nomes dos estados do jogo): `idle`, `walk`, `run`, `jump`, `attack1`–`attack3`, `parry`, `dodge`, `hit`, `stagger`, `death`, `talk`.
+- **Esqueleto**: 55 ossos com nomes no padrão da Unreal (`pelvis`, `spine_01`, `upperarm_l`…), dedos e olhos.
+- **IK no Blender**: selecione a armação e, em *Object Properties → Custom Properties*, ponha `IK_braco_E/D`, `IK_perna_E/D` ou `Olhar_alvo` em 1. Depois mova os ossos `CTRL_*` em Pose Mode.
+- **Rosto**: 30 shape keys com nomes no estilo ARKit (`eyeBlinkLeft`, `jawOpen`, `mouthSmileLeft`…) e `viseme_*` para fala. A mesma chave existe em `Body`, `Beard`, `Eyebrows`, `Eyelashes`, `Teeth` e `Tongue`: aplique o valor em todas.
+- A malha base, as roupas e parte das texturas vêm do MakeHuman/MPFB (CC0).
+
 ## Chaves disponíveis
 
 | Chave | Quem é | Câmera |
